@@ -33,18 +33,14 @@ function formatDay(dateStr) {
 }
 
 class App extends React.Component {
-  constructor(props) {
-    super(props)
-    this.state = {
-      location: 'lisbon',
-      isLoading: false,
-      displayLocation: '',
-      weather: {},
-    }
-    this.fetchWeather = this.fetchWeather.bind(this)
+  state = {
+    location: 'lisbon',
+    isLoading: false,
+    displayLocation: '',
+    weather: {},
   }
 
-  async fetchWeather() {
+  fetchWeather = async () => {
     try {
       this.setState({ isLoading: true })
       // 1) Getting location (geocoding)
@@ -52,7 +48,7 @@ class App extends React.Component {
         `https://geocoding-api.open-meteo.com/v1/search?name=${this.state.location}`
       )
       const geoData = await geoRes.json()
-      console.log(geoData)
+      // console.log(geoData)
 
       if (!geoData.results) throw new Error('Location not found')
 
